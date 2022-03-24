@@ -2,7 +2,7 @@
 
 1. Clone the repository
 ```
-git clone https://github.com/fdhubert/taXaminer.git
+git clone https://github.com/BIONF/taXaminer.git
 ```
 2. Go to the taXaminer directory and setup the conda environment 'taxaminer' 
 ```
@@ -33,4 +33,4 @@ read_paths_1: ["path/to/read_file_1.fa","path/to/read_file_2.fa"] # path to read
 sbatch path/to/taxaminer.slurm path/to/config.yml
 ```
 
-For details on additional options see [Configuration parameters](https://github.com/fdhubert/taXaminer/wiki/Configuration-parameters). 
+For details on additional options see [Configuration parameters](https://github.com/BIONF/taXaminer/wiki/Configuration-parameters). 
