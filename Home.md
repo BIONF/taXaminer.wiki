@@ -9,7 +9,7 @@ The [Quick start guide](https://github.com/BIONF/taXaminer/wiki/Quick-start-guid
 ### Commands overview
 ```bash
 # clone the repository
-git clone https://github.com/fdhubert/taXaminer.git
+git clone https://github.com/BIONF/taXaminer.git
 # setup of conda environment 'taxaminer'
 ./setup_conda.sh
 # running taXaminer locally with config file 'config.yml'
