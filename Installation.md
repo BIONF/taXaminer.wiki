@@ -10,7 +10,7 @@ The script also downloads taxonomy information from NCBI (taxdmp.tar.gz)
 
 ### non-anaconda
 
-The script 'setup.sh' installs Python and R packages into their respective default installation (see [Dependencies](https://github.com/fdhubert/taXaminer/wiki/Installation#dependencies) for details on version requirements). Additional tools will be installed into the directory 'path/to/taXaminer/tools/'. Run script with:
+The script 'setup.sh' installs Python and R packages into their respective default installation (see [Dependencies](https://github.com/BIONF/taXaminer/wiki/Installation#dependencies) for details on version requirements). Additional tools will be installed into the directory 'path/to/taXaminer/tools/'. Run script with:
 
 ```
 ./setup.sh
