@@ -43,3 +43,20 @@ For each of these runs, the following files will be output:
 - `*.taXaminer.csv` A table holding, for each gene, the raw_gene_table variables, together with additional columns, providing its new coordinates and another column, holding its cluster assignment. This is the taXaminer report that should be provided with each annotated assembly.
 
 The directory genes_by_cluster will, for each run, hold as many files as there are clusters. Each file lists the names of all genes that have been assigned to this cluster. There is an option to incorporate <clustering>.taXaminer.csv into the original GFF file to create annotations.with_taXaminer.\<my_clustering\>.gff which holds both annotation data and the taXaminer report (see sections Additional Scripts).
+
+# taxonomic_hits.txt
+This file is the output of DIAMOND and holds the exact hits for each protein. The columns are the following: 
+- `qseqid` Query Sequence ID (equal column fasta_header in 'gene_table_taxon_assignment.csv')
+- `sseqid` Subject Sequence ID - accession number of the matched protein in DB
+- `pident` Percentage of identical matches
+- `length` Alignment length
+- `mismatch` Number of mismatches
+- `gapopen` Number of gap openings
+- `qstart` Start of alignment in query
+- `qend` End of alignment in query
+- `sstart` Start of alignment in subject
+- `send` End of alignment in subject
+- `evalue` Expect value
+- `bitscore` Bit score
+- `staxids` Unique Subject Taxonomy ID(s), separated by a ’;’ (in numerical order)
+- `ssciname Unique Subject Scientific Name(s), separated by a ';'
