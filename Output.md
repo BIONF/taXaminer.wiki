@@ -59,4 +59,4 @@ This file is the output of DIAMOND and holds the exact hits for each protein. Th
 - `evalue` Expect value
 - `bitscore` Bit score
 - `staxids` Unique Subject Taxonomy ID(s), separated by a ’;’ (in numerical order)
-- `ssciname Unique Subject Scientific Name(s), separated by a ';'
+- `ssciname` Unique Subject Scientific Name(s), separated by a ';'
