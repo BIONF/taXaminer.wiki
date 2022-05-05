@@ -16,6 +16,6 @@ git clone https://github.com/BIONF/taXaminer.git
 python taxaminer.py config.yml
 # running taXaminer on cluster with config file 'config.yml'
 sbatch taxaminer.slurm 'config.yml'
-# running taXaminer on cluster with 'seedfile.txt' containing paths to config files
+# running taXaminer on cluster with 'seedfile.txt' containing paths to config files (adapt '--array' option in taxaminer.slurm!)
 sbatch taxaminer.slurm -s seedfile.txt
 ```
