@@ -1,6 +1,6 @@
 # gene_info
 - `summary.txt` 	Lists the main assembly metrics (i.e. numbers as well as mean, SD, min and max of length, GC content and coverage) on contig and gene level
-- `raw_gene_table.txt|.csv` 	Contains all variables with values as they have been computed on the input data set (for detailed description of each variable, see this table
+- `raw_gene_table.txt|.csv` 	Contains all variables with values as they have been computed on the input data set (for detailed description of each variable, see this [section](https://github.com/BIONF/taXaminer/wiki/Additional-information#gene-descriptors-and-pca-variables)
 - `imputed_gene_table.txt|.csv` 	The same as raw_gene_table.txt|.csv except for the variables 'c_genecovsd', 'c_genelensd', 'g_covdev_c', 'g_gcdev_c', 'g_lendev_c' which are rescaled to a range of 0 to 1
 NaN (= missing) values are imputed with the mean of the respective variable
 
