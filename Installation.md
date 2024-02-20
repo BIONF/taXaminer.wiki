@@ -1,46 +1,34 @@
-### anaconda
-
-To create the anaconda (version 3) environment 'taxaminer' with all dependencies installed run:
-
+# Installation
+To install taXaminer, use the python package installer pip. 
+Note: taXaminer is as of yet not published at pypi, thus you need to download this repository and provide pip with the link to the directory for installation.
 ```
-./setup_conda.sh
-```
-
-The script also downloads taxonomy information from NCBI (taxdmp.tar.gz)
-
-### non-anaconda
-
-The script 'setup.sh' installs Python and R packages into their respective default installation (see [Dependencies](https://github.com/BIONF/taXaminer/wiki/Installation#dependencies) for details on version requirements). Additional tools will be installed into the directory 'path/to/taXaminer/tools/'. Run script with:
-
-```
-./setup.sh
+git clone https://github.com/BIONF/taXaminer.git
+pip install ./taXaminer
 ```
 
-The script also downloads taxonomy information from NCBI (taxdmp.tar.gz)
+To install the additional dependencies, use the setup function included in taXaminer. You can install the tools either via conda or locally in a specified directory.
 
-## Database
-
-The script 'setup_db.sh' downloads all required files to create a Diamond formatted version of the NCBI non-redundant protein database and creates it in the working directory. Run the script with:
-
+## Installation of additional tools
+Using conda (installs into the currently active environment):
 ```
-./setup_db.sh
+taxaminer.setup --conda
 ```
-
-See the taXaminer project page in the Dokuwiki for the location of the current, pre-formatted version of the NCBI-nr protein DB
-
+In a local directory:
+```
+taxaminer.setup -o </path/to/tool/directory/>
+```
+## Setup of database
+To download and build the database, use:
+```
+taxaminer.setup --db -d </path/to/database/directory/>
+```
+Use the following command to use an existing database.
+```
+taxaminer.setup -d </path/to/existing_database/directory/>
+```
 
 ## Dependencies
 
-Detailed list of dependencies that will be installed with the above mentioned setup scripts:
-
 * operating system: Unix-based
-* Python (version 3.6.1 or higher)
-   * packages: sys, numpy, scipy, itertools, Bio.Seq, yaml, taxopy (v0.8.0)
-* R (version 4.0.1 or higher)
-   * packages: factoextra, stats, data.table, ggplot2, plotly, htmlwidgets, paran, mclust, dbscan, yaml, Biostrings
-* Diamond
-* orca
-* samtools
-* bedtools
-* optional:
-   * Bowtie2
+* Python >= 3.7
+* Diamond >= 2.1.7
