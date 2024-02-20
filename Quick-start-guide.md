@@ -1,36 +1,26 @@
 ## Installation
-
-1. Clone the repository
-```
-git clone https://github.com/BIONF/taXaminer.git
-```
-2. Go to the taXaminer directory and setup the conda environment 'taxaminer' 
-```
-./setup_conda.sh
-```
+Follow the guidelines in the section [Installation](https://github.com/BIONF/taXaminer/wiki/Installation)
 ## Running the analysis
-1. Make a copy of the default config file 'config.yml' from the taXaminer directory
-2. Adjust the following parameters to your data:
+1. Create a configuration file using the following template and adapt it to fit your data.
 ```
 fasta_path: "path/to/assembly.fasta" # path to assembly FASTA
-gff_path: "path/to/assembly.gff" # path to GFF
-output_path: "path/to/output_directory/" # directory to save results to
+gff_path: "path/to/assembly.gff" # path to annotation in GFF3 format
+output_path: "path/to/output_directory/" # directory to save results in
 taxon_id: "<NCBI taxon ID>" # NCBI Taxon ID of query species
-database_path: "path/to/database.dmnd" # path to database for protein alignment
 ```
-3. To include coverage information, add paths for one of the following parameters:
+2. To include coverage information, add the path to a sorted bam file (this is optional). Otherwise, omit this parameter from the configuration file.
 ```
-pbc_path_1: "path/to/pbc.txt" # path to PBC file; omit to use default location in output directory
-bam_path_1: "path/to/mapping.bam" # path to BAM; file; omit to use default location in output directory
-read_paths_1: ["path/to/read_file_1.fa","path/to/read_file_2.fa"] # path to read file(s)
+bam_path_1: "path/to/mapping.bam"
+```
+* Note: When using multiple coverage sets, duplicate the parameter and increase the number in the suffix
+3. To provide pre-compiled protein sequences, specify the path to the FASTA. For details on format requirements see the section [Input data](https://github.com/BIONF/taXaminer/wiki/Input-data)
+```
+proteins_path: "path/to/proteins.faa"
 ```
 
-
-* Note: When using multiple coverage sets, duplicate the parameter you need and increase the number in the suffix
-* Adjust the parameter `insert_size_X` if this size varies from the standard Illumina value for your paired end reads  
-4. Run taXaminer on slurm using your config file
+To run taXaminer, call it with the path to the config file, like so:
 ```
-sbatch path/to/taxaminer.slurm path/to/config.yml
+taxaminer.run <config.yml>
 ```
 
 For details on additional options see [Configuration parameters](https://github.com/BIONF/taXaminer/wiki/Configuration-parameters). 
