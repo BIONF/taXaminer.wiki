@@ -7,15 +7,14 @@ The [Quick start guide](https://github.com/BIONF/taXaminer/wiki/Quick-start-guid
 ***
 
 ### Commands overview
+
 ```bash
 # clone the repository
 git clone https://github.com/BIONF/taXaminer.git
-# setup of conda environment 'taxaminer'
-./setup_conda.sh
-# running taXaminer locally with config file 'config.yml'
-python taxaminer.py config.yml
-# running taXaminer on cluster with config file 'config.yml'
-sbatch taxaminer.slurm 'config.yml'
-# running taXaminer on cluster with 'seedfile.txt' containing paths to config files (adapt '--array' option in taxaminer.slurm!)
-sbatch taxaminer.slurm -s seedfile.txt
+# install package
+pip install ./taXaminer
+# setup additional dependencies with conda and the database (NCBI nr)
+taxaminer.setup --conda --db nr -d </path/to/database/directory/>
+# run taXaminer with config file 'config.yml'
+taxaminer.run <config.yml>
 ```
