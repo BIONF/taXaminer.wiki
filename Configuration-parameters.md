@@ -8,21 +8,22 @@
 - `threads: X/"auto"` 	number of threads to be used by Bowtie2 and DIAMOND
   - default: 'auto' → auto-detection of all available cores by DIAMOND (Bowtie2 uses one thread)
   - X → X threads are used by DIAMOND and Bowtie2
+- `force: True/False` 	overwrite existing results
+  - will not overwrite sequence similarity search results ('tax_assignment_path'); to overwrite either delete file or use option 'compute_tax_assignment'
 
 ## Coverage options
 
 - `include_coverage: TRUE/FALSE` 	explicitly include coverage information in the analysis or not  
   - default: inferred from existence of either of the files at 'pbc_path', 'bam_path' or 'read_paths'
 - `bam_path_X`	path to BAM file for coverage set X
-  - can be either specified by user or default is set if coverage information X is available
-  - default: 'output_path/mapping_sorted_X.bam'
+
 
 ## Taxonomic assignment options
 - `database_path`	path to diamond-formatted NCBI NR protein database (set this up according to the instructions in [Installation](https://github.com/BIONF/taXaminer/wiki/Installation))
-- `compute_tax_assignment: TRUE/FALSE` 	run sequence similarity search with longest representative protein of genes with Diamond
+  - default: 'db.dmnd' in the directory that was specified at 'taxaminer.setup -d'
+- `compute_tax_assignment: TRUE/FALSE` 	run sequence similarity search with Diamond
   - default: inferred from existence of file(s) at 'tax_assignment_path'
 - `extract_proteins: TRUE/FALSE` 	automatic generation of protein FASTA file based on genomic FASTA and GFF; saved to 'proteins_path'
-  - currently only possible with default GFF gene and CDS features!
   - default: inferred from existence of file at 'proteins_path'
 - `proteins_path` 	path to FASTA file containing the protein sequences
   - will automatically be generated on non-existence (or 'extract_proteins' == TRUE)
@@ -32,7 +33,7 @@
   - when 'assignment_mode' == 'quick' and only one path is provided, the suffixe '_1' and '_2' are added; to state both files specifically, give as comma-separated list in brackets
   - can be either specified by user or default is set
   - default: 'output_path/taxonomic_hits.txt' / ['output_path/taxonomic_hits_1.txt', 'output_path/taxonomic_hits_2.txt']
-- `taxon_exclude: TRUE/FALSE`	allow self-hits in similarity search (query taxon is either in- or excluded)
+- `target_exclude: TRUE/FALSE`	exclude self-hits in similarity search (query taxon is either in- or excluded)
   - default: TRUE
 - `exclusion_rank: <rank>` taxonomic rank at which hits are excluded in taxonomic assignment (based on the query species)
   - taxa which are in the same \<exclusion_rank\> as the query species are discarded from taxonomic assignment
@@ -49,8 +50,6 @@
   - default: 'order'
 
 ## Plot output options
-- `update_plots: TRUE/FALSE` 	update plots only
-  - default: FALSE
 - `num_groups_plot: x/"all"` 	number of distinct taxonomic groups to display in the plots
   - x → only x labels are displayed; taxonomic assignments are iteratively merged to higher ranks until number is exhausted
   - "all" → every taxonomic assignment is displayed
@@ -60,10 +59,6 @@
   - \<rank\> → a taxonomic rank; taxon to merge taxonomic assignments at will be inferred from rank for the query species
   - \<rank\>-all → a taxonomic rank with suffix '-all'; all taxonomic assignments will be generalized to this rank
   - default: None
-- `output_pdf: TRUE/FALSE`	save plots in PDF format
-  - default: TRUE
-- `output_png: TRUE/FALSE` 	save plots in PNG format
-  - default: FALSE
 
 ## Gene info options
 - `include_pseudogenes: TRUE/FALSE` 	include pseudogenes in the analysis
