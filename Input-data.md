@@ -1,16 +1,14 @@
 - genomic FASTA file
-  - nucleotide sequence of your assembly divided in contigs/scaffolds
-- GFF3 file
+  - nucleotide sequence of the assembly divided in contigs/scaffolds
+- gene annotation as sorted GFF3 file following the [[format standards|http://gmod.org/wiki/GFF3]]  
 - proteins FASTA file (optional)
-  - protein sequences for all protein coding genes in your data set
-  - will be extracted within taXaminer pipeline using the tool gffread if not provided
-- coverage information (optional, but recommended)
-  - taXaminer can run with or without coverage information
-  - if you wish to include it, you need one of the following:
-    1. per base coverage (PBC) file: tab-separated file with 3 columns (scaffold name, base number and coverage at given position) \
-    2. mapping file (BAM format): sorted and indexed \ 
-    3. raw read FASTA files: forward and backward or unpaired raw read files
-  - multiple coverage data can be used
+  - protein sequences for all protein coding genes in the data set 
+    - headers must start with either the ID attribute of gene, mRNA or CDS feature in the GFF file
+    - any text after first space or pipe will be ignored
+    - a mapping file of protein to gene can be provided with the parameter 'prot2gene_mapper' (format: 'protein_header<TAB>gene_id')
+  - will be extracted within taXaminer pipeline if not provided
+- coverage information as sorted BAM file (optional)
+  - multiple mapping files can be provided
 - config file
   - YAML format
 
