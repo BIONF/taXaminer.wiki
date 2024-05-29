@@ -44,42 +44,11 @@ The following variables are computed for each gene and the results are written t
   - `g_gcdev_o`	extent to which 'g_gc_cont' deviates from the mean GC content in overall gene set, in units of GC SD over the complete set of genes in this assembly 
 
 ### Taxonomic assignment information
-- `protID`	(protein ID) header in FASTA file that was matched to gene ID and corresponding sequence is used for taxonomic assignment [header is truncated at first whitespace]
-- `lcaID`	NCBI taxon ID of LCA of hits in 10% score range of best hit
-- `lca`	name of taxon corresponding to 'lcaID'
-- `best_hitID`	NCBI taxon ID of best hit
-- `best_hit`	name of taxon corresponding to 'best_hitID'
+- `fasta_header`	header in FASTA file that was matched to gene ID and corresponding sequence is used for taxonomic assignment [header is truncated at first whitespace]
+- `lca`	LCA of hits in 10% score range of best hit
+- `best_hit`	best hit hit of sequence similarity search in terms of alignment score
 - `bh_evalue`	e-value of best hit
 - `bh_pident`	percentage of identical matches between best hit and query protein
-- `corrected_lca`	corrected LCA: LCA of best hit and query species
-- `taxon_assignment`	final taxonomic assignment: LCA if LCA is not in query's lineage, else the corrected LCA
+- `refined_lca`	refined LCA: LCA of closest hit (to query) and query species
+- `taxon_assignment`	final taxonomic assignment: LCA if LCA is not in query's lineage, else the refined LCA
 - `plot_label`	final label for gene displayed in plot after merging of taxonomic assignments
-
-## Adding taxonomic assignment to GFF
-To compare the taxonomic assignment of neighbouring genes using for examle a genome viewer, the taxonomic assignment can be added to the list of attributes of the genes in the GFF. For this, either call:
-```
-python add_ta2gff.py -c 'path/to/config.yml'
-```
-or 
-```
-python add_ta2gff.py -g 'path/to/input.gff' -o 'path/to/modified_output.gff' -m 'path/to/taXaminer_report/'
-```
-The path stated with the parameter '-m' can either be
-- path to the directory of the taXaminer report (as in the example)
-- path to the 'taXaminer_report/taxonomic_assignment/gene_table_taxon_assignment.csv' file or the taXaminer report directory
-
-## GFF source
-In taXaminer, you can select the source where gene and protein information will be picked from in the GFF. The following information is needed in the file containing the rule on how to parse gene and protein information from GFF file to retrieve the correct sequences and also match gene to protein features:
-- source: 'source' tag in GFF to consider (2nd field)
-- gene_tag: tag with which to identify genes (3rd field)
-- fasta_header_type: type of feature where to find the header of the proteins in the FASTA in (3rd field)
-- fasta_header_attr: attribute which corresponds to FASTA header of proteins
-- gene_connection: how connection between gene and FASTA header can be drawn; available options are:
-  - inline: gene ID can be found in same feature as the FASTA header -> fill in 'gene_attr'
-  - parent/child: connection can be drawn via Parent attribute or alike -> fill in 'parent_child_types' and 'parent_child_attr'
-- gene_attr: in which attribute in the line of 'fasta_header_type' can the gene ID be found (gene ID = attribute 'ID' in lines with 'gene_tag')
-- parent_child_types: which features to parse for the parent/child connection
-- parent_child_attr: which attribute is the 'child attribute' and which is the 'parent attribute' 
-  - state as dictionary like this: {parent: Parent, child: ID}
-
-File setup: information each line by line, identifier and information separated by ':'
